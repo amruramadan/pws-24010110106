@@ -33,7 +33,7 @@ class CityController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(CityRequest $request, City $city)
     {
         $city->update($request->validated());
         return new CityResource($city);
@@ -42,7 +42,7 @@ class CityController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(City $city)
     {
         $city->delete();
         return response()->noContent();
