@@ -2,9 +2,8 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Seeder;
-use App\Models\City;
-use App\Models\District;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 
 #[Fillable([
         'city_id',
