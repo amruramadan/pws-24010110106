@@ -14,7 +14,7 @@ class DistrictRequest extends FormRequest
     {
         return true;
     }
-
+    
     public function rules(): array
     {
         $wajib = $this->isMethod('patch') ? 'sometimes' : 'required';
