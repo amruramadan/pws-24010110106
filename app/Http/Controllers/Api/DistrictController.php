@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request\DistrictRequest;
+use App\Http\Resources\DistrictResource;
 use App\Models\District;
 
 class DistrictController extends Controller
