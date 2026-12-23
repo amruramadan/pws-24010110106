@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Models\City;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\DistrictRequest;
 use App\Http\Resources\DistrictResource;
@@ -52,5 +53,30 @@ class DistrictController extends Controller
     {
         $district->delete();
         return response()->noContent();
+    }
+    public function restore($id)
+    {
+    $district = District::withTrashed()->find($id);
+
+    // Jika data tidak ditemukan atau belum dihapus
+    if (!$district || !$district->trashed()) {
+        return response()->json([
+            'message' => 'Data not found.'
+        ], 404);
+    }
+
+    // Periksa apakah city induknya sudah dihapus
+    $city = City::withTrashed()->find($district->city_id);
+
+    if ($city && $city->trashed()) {
+        return response()->json([
+            'message' => 'City is deleted.'
+        ], 409);
+    }
+
+    // Kembalikan data district
+    $district->restore();
+
+    return new DistrictResource($district->load('city'));
     }
 }
