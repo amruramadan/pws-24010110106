@@ -53,6 +53,12 @@ Route::middleware('auth:api')->group(function () {
         'provinces/{province}/cities',
         [CityController::class, 'indexByProvince']
     );
+    // Route district berdasarkan city
+    Route::get(
+    'cities/{city}/districts',
+    [DistrictController::class, 'indexByCity']
+    );
+    
 
     // Restore City: khusus admin
     Route::post(
