@@ -43,4 +43,29 @@ class CityController extends Controller
         $city->delete();
         return response()->noContent();
     }
+    public function restore($id)
+    {
+    $city = City::withTrashed()->find($id);
+
+    // Jika data tidak ditemukan atau belum pernah dihapus
+    if (!$city || !$city->trashed()) {
+        return response()->json([
+            'message' => 'Data not found.'
+        ], 404);
+    }
+
+    // Periksa apakah provinsi induknya sudah dihapus
+    $province = Province::withTrashed()->find($city->province_id);
+
+    if ($province && $province->trashed()) {
+        return response()->json([
+            'message' => 'Province is deleted.'
+        ], 409);
+    }
+
+    // Kembalikan data kota
+    $city->restore();
+
+    return new CityResource($city);
+    }
 }
