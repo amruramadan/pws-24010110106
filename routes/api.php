@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -19,27 +20,54 @@ Route::prefix('auth')->group(function () {
     });
 });
 
-// Province: wajib login
+// Semua endpoint wilayah wajib login
 Route::middleware('auth:api')->group(function () {
 
-    // Semua user yang login boleh membaca
+    // Province
     Route::apiResource('provinces', ProvinceController::class)
         ->only(['index', 'show']);
 
-    // Hanya admin yang boleh menambah, mengubah, dan menghapus
     Route::apiResource('provinces', ProvinceController::class)
         ->except(['index', 'show'])
         ->middleware('can:manage-provinces');
 
-    // Endpoint dari Pertemuan 10 tetap dipertahankan
+    // City: semua user login boleh membaca
+    Route::apiResource('cities', CityController::class)
+        ->only(['index', 'show']);
+
+    // City: admin dan operator boleh mengelola
+    Route::apiResource('cities', CityController::class)
+        ->except(['index', 'show'])
+        ->middleware('can:manage-regions');
+
+    // District: semua user login boleh membaca
+    Route::apiResource('districts', DistrictController::class)
+        ->only(['index', 'show']);
+
+    // District: admin dan operator boleh mengelola
+    Route::apiResource('districts', DistrictController::class)
+        ->except(['index', 'show'])
+        ->middleware('can:manage-regions');
+
+    // Route kota berdasarkan provinsi
     Route::get(
         'provinces/{province}/cities',
         [CityController::class, 'indexByProvince']
     );
 
-    Route::apiResource('cities', CityController::class);
-    Route::apiResource('districts', DistrictController::class);
+    // Restore City: khusus admin
+    Route::post(
+        'cities/{id}/restore',
+        [CityController::class, 'restore']
+    )->middleware('can:restore-regions');
+
+    // Restore District: khusus admin
+    Route::post(
+        'districts/{id}/restore',
+        [DistrictController::class, 'restore']
+    )->middleware('can:restore-regions');
 });
+
 // TEST SEMENTARA
 Route::get('/ping', function () {
     return 'TES LARAVEL BERHASIL';
