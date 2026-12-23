@@ -16,6 +16,15 @@ class DistrictController extends Controller
     {
         return DistrictResource::collection(District::with('city')->orderBy('code')->paginate(10));
     }
+    public function indexByCity(City $city)
+    {
+    return DistrictResource::collection(
+        $city->districts()
+            ->with('city')
+            ->orderBy('code')
+            ->paginate(10)
+    );
+    }
 
     /**
      * Store a newly created resource in storage.
