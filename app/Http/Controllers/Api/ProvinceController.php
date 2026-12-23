@@ -48,7 +48,6 @@ class ProvinceController extends Controller
      */
     public function destroy(Province $province)
     {
-    // Cek apakah masih memiliki City aktif
     if ($province->cities()->exists()) {
         return response()->json([
             'message' => 'Province has cities.'
