@@ -37,11 +37,18 @@ class CityController extends Controller
         $city->update($request->validated());
         return new CityResource($city);
     }
-
     public function destroy(City $city)
     {
-        $city->delete();
-        return response()->noContent();
+    // Cek apakah masih memiliki District aktif
+    if ($city->districts()->exists()) {
+        return response()->json([
+            'message' => 'City has districts.'
+        ], 409);
+    }
+
+    $city->delete();
+
+    return response()->noContent();
     }
     public function restore($id)
     {
